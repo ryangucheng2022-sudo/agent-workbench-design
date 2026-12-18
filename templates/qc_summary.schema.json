@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/contracts/qc_summary.schema.json",
+  "title": "Agent Workbench QC Summary Receipt",
+  "description": "确定性质量检查脚本（excel_qc.py / postflight.py / 核算门禁）原子汇总落盘的标准回执，驱动工作台状态从 executed 跃迁为 verified 或 error。",
+  "type": "object",
+  "required": ["schema_version", "checked_at", "status", "checks", "anomalies"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "checked_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["PASS", "WARN", "FAIL"] },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "status", "detail"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "status": { "type": "string", "enum": ["PASS", "WARN", "FAIL"] },
+          "detail": { "type": "string" },
+          "artifact": { "type": "string" },
+          "anomalies": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "anomalies": { "type": "array", "items": { "type": "string" } }
+  }
+}
